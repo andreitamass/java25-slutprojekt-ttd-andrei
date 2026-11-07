@@ -9,6 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import se.fulkoping.atm.port.Bank;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -31,9 +32,9 @@ class ATMTest {
     //– insertCard returnerar false .
 
     @Test //Test
-    @DisplayName("Returnerar false när kortet är låst")//Name for test
+    @DisplayName("Returns false when card is locked")//Name for test
     void insertCard_returnsFalseWhenCardIsLocked() {
-        String cardId = "kort-123"; //Serie nr for card
+        String cardId = "card-123"; //Serie nr for card
         when(bank.isCardLocked(cardId)).thenReturn(true); //Mockito, if card is locked, return true
 
         boolean result = atm.insertCard(cardId);
@@ -41,6 +42,19 @@ class ATMTest {
         assertFalse(result);
         verify(bank).isCardLocked(cardId); //Checks if card was locked
     }
+
+    @Test
+    @DisplayName("Returns true when card is not locked")
+    void insertCard_returnsTrueWhenCardIsNotLocked() {
+        String cardId = "card-456";
+        when(bank.isCardLocked(cardId)).thenReturn(false);//Mockito, if card is locked, return false (card is not locked)
+
+        boolean result = atm.insertCard(cardId); //inserting card
+
+        assertTrue(result); //card is not locked
+        verify(bank).isCardLocked(cardId);
+    }
+
 
 
 
