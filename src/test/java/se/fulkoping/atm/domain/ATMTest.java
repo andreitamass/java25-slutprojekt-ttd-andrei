@@ -42,4 +42,6 @@ class ATMTest {
         verify(bank).isCardLocked(cardId); //Checks if card was locked
     }
 
+
+
 }

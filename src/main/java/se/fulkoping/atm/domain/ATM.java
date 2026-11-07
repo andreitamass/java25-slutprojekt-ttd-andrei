@@ -7,13 +7,23 @@ import se.fulkoping.atm.port.Bank;
  */
 public class ATM {
     private final Bank bank;
+    private String cardId;
+    private boolean loggedIn;
 
     public ATM(Bank bank) {
         this.bank = bank;
     }
 
     public boolean insertCard(String cardId) {
-        throw new UnsupportedOperationException("Inte implementerad");
+        if (bank.isCardLocked(cardId)) {
+            this.cardId = null;
+            loggedIn = false;
+            return false;
+        }
+
+        this.cardId = cardId;
+        loggedIn = false;
+        return true;
     }
 
     public boolean enterPin(String pin) {
@@ -25,7 +35,7 @@ public class ATM {
     }
 
     public boolean isLoggedIn() {
-        throw new UnsupportedOperationException("Inte implementerad");
+        return loggedIn;
     }
 
     public int checkBalance() {
