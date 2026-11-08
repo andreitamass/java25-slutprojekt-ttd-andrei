@@ -26,10 +26,7 @@ class ATMTest {
         atm = new ATM(bank);
     }
 
-    // Skriv ditt första test här – Red, Green, Refactor!
-    //Kort in – När användaren matar in sitt kort används kortets serienummer ( cardId ) för att identifiera
-    //användaren. Om kortet är låst ( isCardLocked ) får användaren ett meddelande och blir inte inloggad
-    //– insertCard returnerar false .
+    //Test 1
 
     @Test //Test
     @DisplayName("Returns false when card is locked")//Name for test
@@ -55,7 +52,23 @@ class ATMTest {
         verify(bank).isCardLocked(cardId);
     }
 
+    //Test 2
 
+    @Test
+    @DisplayName("Logs in and resets failed attempts when the PIN is correct")
+    void enterPin_logsInAndResetsFailedAttemptsWhenPinIsCorrect() {
+        String cardId = "card-789";
+        String pin = "1234";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Mockito, card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(true); //Mockito, card pin is correct
 
+        atm.insertCard(cardId); //inserting card
+        boolean result = atm.enterPin(pin); //Enter pin for card, saves in variable result
 
+        assertTrue(result); //PIN should be correct
+        assertTrue(atm.isLoggedIn());
+        verify(bank).isCardLocked(cardId);
+        verify(bank).verifyPin(cardId, pin);
+        verify(bank).resetFailedAttempts(cardId);
+    }
 }
