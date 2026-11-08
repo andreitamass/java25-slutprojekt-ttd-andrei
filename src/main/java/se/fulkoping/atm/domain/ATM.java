@@ -26,8 +26,14 @@ public class ATM {
         return true;
     }
 
-    public boolean enterPin(String pin) {
-        throw new UnsupportedOperationException("Inte implementerad");
+    public boolean enterPin(String pin) { //enterPin variable, returns boolean
+        if (bank.verifyPin(cardId, pin)) { //Checks if PIN is correct for this card, if it is then loggedIn = true --
+            loggedIn = true;
+            bank.resetFailedAttempts(cardId); //-- And attempts reset to 0
+            return true;
+        }
+
+        return false; //If pin is not correct then boolean returns false
     }
 
     public int getRemainingAttempts() {
