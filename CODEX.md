@@ -81,6 +81,7 @@ Utgå inte från att jag förstår avancerade programmeringsbegrepp.
 - Skriv inte produktionskod innan testet har skrivits och körts.
 - Om något är oklart ska du fråga innan du gör antaganden.
 - Prioritera förståelig och underhållbar kod framför snabba lösningar.
+- Läs regler som är kommenterade i klassen om där är.
 
 ## 7. Kommunikation
 
