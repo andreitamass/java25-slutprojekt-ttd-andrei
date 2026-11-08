@@ -15,10 +15,16 @@ void insertCard_returnsFalseWhenCardIsLocked()
 insertCard_returnsTrueWhenCardIsNotLocked
 ## Källa:
 AI
-AI
 ## Motivering: 
 Testar kravet att ett låst kort ska nekas, kontrollerar returvärdet false samt ID på kortet
 Testar ett olåst kort som ska accepteras, kontrollerar returvärdet true samt ID på kortet
+
+## Testfall: 
+enterPin_logsInAndResetsFailedAttemptsWhenPinIsCorrect
+## Källa
+AI
+## Motivering
+Testet kontrollerar kort ID och PIN ID, samt att räknaren nollställs vid rätt inmatning
 
 ## 3. Granskade AI-tester
 
