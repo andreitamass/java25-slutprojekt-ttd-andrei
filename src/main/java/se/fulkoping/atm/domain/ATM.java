@@ -33,7 +33,15 @@ public class ATM {
             return true;
         }
 
-        return false; //If pin is not correct then boolean returns false
+        //Gets previous wrong attempts
+        int failedAttempts = bank.getFailedAttempts(cardId);
+
+        //Adds to failed attempts because PIN was wrong
+        bank.incrementFailedAttempts(cardId);
+
+        //User not logged in
+        loggedIn = false;
+        return false;
     }
 
     public int getRemainingAttempts() {
