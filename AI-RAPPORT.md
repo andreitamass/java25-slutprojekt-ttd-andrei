@@ -26,6 +26,14 @@ AI
 ## Motivering
 Testet kontrollerar kort ID och PIN ID, samt att räknaren nollställs vid rätt inmatning
 
+## Testfall:
+enterPin_recordsFirstFailedPinAttempt
+## Källa
+Jag
+## Motivering
+Testet returnerade bara false vid felaktig PIN, vilket stoppade testet, implementerat kod för att öka räknaren
+för antal felaktig försök hos banken
+
 ## 3. Granskade AI-tester
 
 ## 4. Reflektion
