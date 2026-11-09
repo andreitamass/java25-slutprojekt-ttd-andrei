@@ -72,23 +72,21 @@ class ATMTest {
     }
 
     @Test
-    @DisplayName("Registrerar första felaktiga PIN-försöket")
+    @DisplayName("Register first wrong PIN")
     void enterPin_recordsFirstFailedPinAttempt() {
-        // Arrange
+
         String cardId = "card-101";
         String pin = "0000";
-        when(bank.isCardLocked(cardId)).thenReturn(false);
-        when(bank.verifyPin(cardId, pin)).thenReturn(false);
-        lenient().when(bank.getFailedAttempts(cardId)).thenReturn(0);
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Mockito, card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(false); //Mockito, pin is wrong
+        when(bank.getFailedAttempts(cardId)).thenReturn(0); //Mockito, there are 0 attempts first time
 
-        // Act
-        boolean cardInserted = atm.insertCard(cardId);
-        boolean result = atm.enterPin(pin);
+        boolean cardInserted = atm.insertCard(cardId); //insert card
+        boolean result = atm.enterPin(pin); //enter pin
 
-        // Assert
-        assertTrue(cardInserted);
-        assertFalse(result);
-        assertFalse(atm.isLoggedIn());
+        assertTrue(cardInserted); //Card is inserted, true
+        assertFalse(result); //PIN is wrong
+        assertFalse(atm.isLoggedIn()); //User should not be logged in
         verify(bank).isCardLocked(cardId);
         verify(bank).verifyPin(cardId, pin);
         verify(bank).getFailedAttempts(cardId);
