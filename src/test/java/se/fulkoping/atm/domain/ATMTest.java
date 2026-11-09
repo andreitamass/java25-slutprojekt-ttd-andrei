@@ -27,7 +27,7 @@ class ATMTest {
         atm = new ATM(bank);
     }
 
-    //Test 1
+    //Test 1 Controlls if card is locked, bank does not accept card
     @Test //Test
     @DisplayName("Returns false when card is locked")//Name for test
     void insertCard_returnsFalseWhenCardIsLocked() {
@@ -40,6 +40,7 @@ class ATMTest {
         verify(bank).isCardLocked(cardId); //Checks if card was locked
     }
 
+    //Controlls if card is not locked, bank accepts card
     @Test
     @DisplayName("Returns true when card is not locked")
     void insertCard_returnsTrueWhenCardIsNotLocked() {
