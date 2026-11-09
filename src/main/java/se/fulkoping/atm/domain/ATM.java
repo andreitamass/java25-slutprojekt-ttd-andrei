@@ -7,20 +7,20 @@ import se.fulkoping.atm.port.Bank;
  */
 public class ATM {
     private final Bank bank;
-    private String cardId;
-    private boolean loggedIn;
+    private String cardId; //ID for card that was inserted
+    private boolean loggedIn; //checks if user is logged in
 
-    public ATM(Bank bank) {
+    public ATM(Bank bank) { //Constructor
         this.bank = bank;
     }
 
-    public boolean insertCard(String cardId) {
-        if (bank.isCardLocked(cardId)) {
+    public boolean insertCard(String cardId) { //Method that returns true or false incase card is valid
+        if (bank.isCardLocked(cardId)) { //If card is blocked, then cardid is null, return false
             this.cardId = null;
             loggedIn = false;
             return false;
         }
-
+        //If card is not blocked, save cardid, user not logged in yet, must input PIN
         this.cardId = cardId;
         loggedIn = false;
         return true;

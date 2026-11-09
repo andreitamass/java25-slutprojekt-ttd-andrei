@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.lenient;
 
 @ExtendWith(MockitoExtension.class)
 class ATMTest {
@@ -27,7 +28,6 @@ class ATMTest {
     }
 
     //Test 1
-
     @Test //Test
     @DisplayName("Returns false when card is locked")//Name for test
     void insertCard_returnsFalseWhenCardIsLocked() {
@@ -53,7 +53,6 @@ class ATMTest {
     }
 
     //Test 2
-
     @Test
     @DisplayName("Logs in and resets failed attempts when the PIN is correct")
     void enterPin_logsInAndResetsFailedAttemptsWhenPinIsCorrect() {
@@ -70,5 +69,29 @@ class ATMTest {
         verify(bank).isCardLocked(cardId);
         verify(bank).verifyPin(cardId, pin);
         verify(bank).resetFailedAttempts(cardId);
+    }
+
+    @Test
+    @DisplayName("Registrerar första felaktiga PIN-försöket")
+    void enterPin_recordsFirstFailedPinAttempt() {
+        // Arrange
+        String cardId = "card-101";
+        String pin = "0000";
+        when(bank.isCardLocked(cardId)).thenReturn(false);
+        when(bank.verifyPin(cardId, pin)).thenReturn(false);
+        lenient().when(bank.getFailedAttempts(cardId)).thenReturn(0);
+
+        // Act
+        boolean cardInserted = atm.insertCard(cardId);
+        boolean result = atm.enterPin(pin);
+
+        // Assert
+        assertTrue(cardInserted);
+        assertFalse(result);
+        assertFalse(atm.isLoggedIn());
+        verify(bank).isCardLocked(cardId);
+        verify(bank).verifyPin(cardId, pin);
+        verify(bank).getFailedAttempts(cardId);
+        verify(bank).incrementFailedAttempts(cardId);
     }
 }
