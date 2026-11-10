@@ -9,6 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import se.fulkoping.atm.port.Bank;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
@@ -138,6 +139,29 @@ class ATMTest {
         verify(bank).getFailedAttempts(cardId);
         verify(bank).lockCard(cardId);
         verify(bank, never()).incrementFailedAttempts(cardId); //The counter should not add anymore after this, the card gets locked
+    }
+
+    //Test 3 user that is loggedin can check balance
+    @Test
+    @DisplayName("Returns the loggedin users balance from the bank")
+    void checkBalance_returnsBalanceForLoggedInUser() {
+        String cardId = "card-500";
+        String pin = "1234";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(true); //PIN is correct
+        when(bank.getBalance(cardId)).thenReturn(5000); //Balance is 5000
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserting card
+        boolean pinAccepted = atm.enterPin(pin); //Inserting PIN which is correct
+        int balance = atm.checkBalance(); //Checks balance
+
+        assertTrue(cardInserted); //Card inserted
+        assertTrue(pinAccepted); //PIN is correct
+        assertTrue(atm.isLoggedIn()); //User is logged in (user must be logged in to check balance)
+        assertEquals(5000, balance); //Balance is 5000
+        verify(bank).isCardLocked(cardId);
+        verify(bank).verifyPin(cardId, pin);
+        verify(bank).getBalance(cardId);
     }
 
 }
