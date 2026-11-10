@@ -63,6 +63,13 @@ AI
 ## Motivering
 Testet kontrollerar så att en användare inte kan kontrollera saldot om dem inte är inloggade
 
+## Testfall:
+deposit_sendsAmountToBankForLoggedInUser
+## Källa
+AI
+## Motivering
+Testet kontrollerar att en användare är inloggad för att kunna sätta in pengar, samt att det inte kan vara under 0
+
 ## 3. Granskade AI-tester
 
 ## 4. Reflektion
