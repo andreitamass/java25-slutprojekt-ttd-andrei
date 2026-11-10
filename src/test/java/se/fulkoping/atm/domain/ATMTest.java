@@ -8,9 +8,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import se.fulkoping.atm.port.Bank;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -162,6 +160,16 @@ class ATMTest {
         verify(bank).isCardLocked(cardId);
         verify(bank).verifyPin(cardId, pin);
         verify(bank).getBalance(cardId);
+    }
+
+    //User should not be able to check balance without being logged in
+    @Test
+    @DisplayName("Throws an exception when checking balance while not logged in")
+    void checkBalance_throwsWhenUserIsNotLoggedIn() {
+        assertFalse(atm.isLoggedIn()); //Checks that user is not logged in
+
+        assertThrows(IllegalStateException.class, () -> atm.checkBalance()); //Checks that a exception is thrown if user not logged in
+        verifyNoInteractions(bank); //Checks that ATM does not contact bank
     }
 
 }
