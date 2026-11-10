@@ -49,6 +49,13 @@ AI
 ## Motivering
 Testet kontrollerar nu att kortet låser sig efter att användaren gjort 2 tidigare försök
 
+## Testfall:
+checkBalance_returnsBalanceForLoggedInUser
+## Källa
+AI
+## Motivering
+Testet kontrollerar att en användare kan kontrollera sitt saldo när användaren är inloggad
+
 ## 3. Granskade AI-tester
 
 ## 4. Reflektion
