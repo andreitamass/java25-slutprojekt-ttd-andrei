@@ -10,9 +10,7 @@ import se.fulkoping.atm.port.Bank;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class ATMTest {
@@ -79,7 +77,7 @@ class ATMTest {
         String cardId = "card-101";
         String pin = "0000";
         when(bank.isCardLocked(cardId)).thenReturn(false); //Mockito, card is not locked
-        when(bank.verifyPin(cardId, pin)).thenReturn(false); //Mockito, pin is wrong
+        when(bank.verifyPin(cardId, pin)).thenReturn(false); //Mockito, telling mockito that pin is wrong
         when(bank.getFailedAttempts(cardId)).thenReturn(0); //Mockito, there are 0 attempts first time
 
         boolean cardInserted = atm.insertCard(cardId); //insert card
@@ -93,4 +91,28 @@ class ATMTest {
         verify(bank).getFailedAttempts(cardId);
         verify(bank).incrementFailedAttempts(cardId);
     }
+
+    @Test
+    @DisplayName("Register second wrong PIN")
+    void enterPin_recordsSecondFailedPinAttempt() {
+
+        String cardId = "card-202";
+        String pin = "0000";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Mockito, card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(false); //Mockito, telling mockito that pin is wrong
+        when(bank.getFailedAttempts(cardId)).thenReturn(1); //Mockito, there are 1 attempts before
+
+        boolean cardInserted = atm.insertCard(cardId); //insert card
+        boolean result = atm.enterPin(pin); //enter pin
+
+        assertTrue(cardInserted); //Card is inserted, true
+        assertFalse(result); //PIN is wrong
+        assertFalse(atm.isLoggedIn()); //User should not be logged in
+        verify(bank).isCardLocked(cardId);
+        verify(bank).verifyPin(cardId, pin);
+        verify(bank).getFailedAttempts(cardId);
+        verify(bank).incrementFailedAttempts(cardId);
+        verify(bank, never()).lockCard(cardId);
+    }
+
 }
