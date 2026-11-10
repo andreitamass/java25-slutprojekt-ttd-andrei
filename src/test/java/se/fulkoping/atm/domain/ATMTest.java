@@ -191,4 +191,21 @@ class ATMTest {
         verify(bank, times(1)).deposit(cardId, 500); //verifying that bank only deposits 500 once
     }
 
+    @Test
+    @DisplayName("Rejects zero and negative deposit amounts")
+    void deposit_throwsForZeroAndNegativeAmounts() {
+        String cardId = "card-600";
+        String pin = "1234";
+        when(bank.isCardLocked(cardId)).thenReturn(false);
+        when(bank.verifyPin(cardId, pin)).thenReturn(true);
+        atm.insertCard(cardId);
+        atm.enterPin(pin);
+
+        assertThrows(IllegalArgumentException.class, () -> atm.deposit(0)); //Exception
+        assertThrows(IllegalArgumentException.class, () -> atm.deposit(-100));
+
+        verify(bank, never()).deposit(cardId, 0); //Stops bank before depositing
+        verify(bank, never()).deposit(cardId, -100);
+    }
+
 }
