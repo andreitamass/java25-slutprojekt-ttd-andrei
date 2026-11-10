@@ -72,7 +72,17 @@ public class ATM {
     }
 
     public void deposit(int amount) {
-        throw new UnsupportedOperationException("Inte implementerad");
+        // Checks that user is logged in
+        if (!loggedIn) { //if user is not logged in throw IllegalStateException
+            throw new IllegalStateException("User is not logged in");
+        }
+
+        //If user tries to deposit 0 or negative balance throw IllegalStateException
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+        //The bank deposits on the correct card, the amount in variable amount
+        bank.deposit(cardId, amount);
     }
 
     public boolean withdraw(int amount) {
