@@ -36,8 +36,17 @@ public class ATM {
         //Gets previous wrong attempts
         int failedAttempts = bank.getFailedAttempts(cardId);
 
-        //Adds to failed attempts because PIN was wrong
-        bank.incrementFailedAttempts(cardId);
+        //If user has done two failed attempts before we lock the card, if not add to counter
+        if (failedAttempts >= 2) {
+            //Lock the card after the third attempt
+            bank.lockCard(cardId);
+
+        } else {
+
+            //Adds to failed attempt counter by one
+            bank.incrementFailedAttempts(cardId);
+
+        }
 
         //User not logged in
         loggedIn = false;
