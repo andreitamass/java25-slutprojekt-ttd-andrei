@@ -56,6 +56,13 @@ AI
 ## Motivering
 Testet kontrollerar att en användare kan kontrollera sitt saldo när användaren är inloggad
 
+## Testfall:
+checkBalance_throwsWhenUserIsNotLoggedIn
+## Källa
+AI
+## Motivering
+Testet kontrollerar så att en användare inte kan kontrollera saldot om dem inte är inloggade
+
 ## 3. Granskade AI-tester
 
 ## 4. Reflektion
