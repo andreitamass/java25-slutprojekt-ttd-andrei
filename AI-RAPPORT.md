@@ -42,6 +42,13 @@ Jag
 Testet passade direkt och bröt mot RED -> GREEN cycle på grund av implementerad metod i ATM.java som hanterar båda
 test cases
 
+## Testfall:
+enterPin_locksCardOnThirdFailedPinAttempt
+## Källa
+AI
+## Motivering
+Testet kontrollerar nu att kortet låser sig efter att användaren gjort 2 tidigare försök
+
 ## 3. Granskade AI-tester
 
 ## 4. Reflektion
