@@ -34,6 +34,14 @@ Jag
 Testet returnerade bara false vid felaktig PIN, vilket stoppade testet, implementerat kod för att öka räknaren
 för antal felaktig försök hos banken
 
+## Testfall:
+enterPin_recordsSecondFailedPinAttempt
+## Källa
+Jag
+## Motivering
+Testet passade direkt och bröt mot RED -> GREEN cycle på grund av implementerad metod i ATM.java som hanterar båda
+test cases
+
 ## 3. Granskade AI-tester
 
 ## 4. Reflektion
