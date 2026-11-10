@@ -48,8 +48,8 @@ public class ATM {
 
         }
 
-        //User not logged in
-        loggedIn = false;
+        //removed logged in = false, not needed due to loggedin = true in enterPin method, if PIN wrong then loggedin never runs
+
         return false;
     }
 
