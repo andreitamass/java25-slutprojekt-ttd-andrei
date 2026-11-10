@@ -51,7 +51,7 @@ class ATMTest {
         verify(bank).isCardLocked(cardId);
     }
 
-    //Test 2
+    //Test 2 User logs in and the attempts counter resets
     @Test
     @DisplayName("Logs in and resets failed attempts when the PIN is correct")
     void enterPin_logsInAndResetsFailedAttemptsWhenPinIsCorrect() {
@@ -70,6 +70,7 @@ class ATMTest {
         verify(bank).resetFailedAttempts(cardId);
     }
 
+    //User inserts wrong PIN first time, while counter is still on 0
     @Test
     @DisplayName("Register first wrong PIN")
     void enterPin_recordsFirstFailedPinAttempt() {
@@ -92,6 +93,7 @@ class ATMTest {
         verify(bank).incrementFailedAttempts(cardId);
     }
 
+    //User inserts wrong PIN the second time, now with a previous failed attempt on counter
     @Test
     @DisplayName("Register second wrong PIN")
     void enterPin_recordsSecondFailedPinAttempt() {
@@ -100,7 +102,7 @@ class ATMTest {
         String pin = "0000";
         when(bank.isCardLocked(cardId)).thenReturn(false); //Mockito, card is not locked
         when(bank.verifyPin(cardId, pin)).thenReturn(false); //Mockito, telling mockito that pin is wrong
-        when(bank.getFailedAttempts(cardId)).thenReturn(1); //Mockito, there are 1 attempts before
+        when(bank.getFailedAttempts(cardId)).thenReturn(1); //Mockito, there is 1 attempt before
 
         boolean cardInserted = atm.insertCard(cardId); //insert card
         boolean result = atm.enterPin(pin); //enter pin
@@ -113,6 +115,29 @@ class ATMTest {
         verify(bank).getFailedAttempts(cardId);
         verify(bank).incrementFailedAttempts(cardId);
         verify(bank, never()).lockCard(cardId);
+    }
+
+    //User inserts PIN the third time, now locking the card
+    @Test
+    @DisplayName("Register third wrong PIN, Locks the card on the third wrong PIN")
+    void enterPin_locksCardOnThirdFailedPinAttempt() {
+        String cardId = "card-303";
+        String pin = "0000";
+        when(bank.isCardLocked(cardId)).thenReturn(false);
+        when(bank.verifyPin(cardId, pin)).thenReturn(false);
+        when(bank.getFailedAttempts(cardId)).thenReturn(2); //Mockito, there are already 2 wrong attempts before this
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserting card
+        boolean result = atm.enterPin(pin); //Entering PIN
+
+        assertTrue(cardInserted); //Card is inserted
+        assertFalse(result); //PIN wrong
+        assertFalse(atm.isLoggedIn()); //User not logged in
+        verify(bank).isCardLocked(cardId);
+        verify(bank).verifyPin(cardId, pin);
+        verify(bank).getFailedAttempts(cardId);
+        verify(bank).lockCard(cardId);
+        verify(bank, never()).incrementFailedAttempts(cardId); //The counter should not add anymore after this, the card gets locked
     }
 
 }
