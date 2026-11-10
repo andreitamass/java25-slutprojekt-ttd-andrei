@@ -47,7 +47,6 @@ public class ATM {
             bank.incrementFailedAttempts(cardId);
 
         }
-
         //removed logged in = false, not needed due to loggedin = true in enterPin method, if PIN wrong then loggedin never runs
 
         return false;
@@ -62,7 +61,14 @@ public class ATM {
     }
 
     public int checkBalance() {
-        throw new UnsupportedOperationException("Inte implementerad");
+
+        // Checks that user is logged in
+        if (!loggedIn) { //if user is not logged in throw IllegalStateException
+            throw new IllegalStateException("User is not logged in");
+        }
+
+        // Get balance for card that was inserted
+        return bank.getBalance(cardId);
     }
 
     public void deposit(int amount) {
