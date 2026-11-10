@@ -172,4 +172,23 @@ class ATMTest {
         verifyNoInteractions(bank); //Checks that ATM does not contact bank
     }
 
+    //Test 4
+    @Test
+    @DisplayName("Deposits the amount to the bank for the loggedin user")
+    void deposit_sendsAmountToBankForLoggedInUser() {
+        String cardId = "card-500";
+        String pin = "1234";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(true); //PIN is correct
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserting card
+        boolean pinAccepted = atm.enterPin(pin); //Entering PIN
+        atm.deposit(500); //Amount depositing in account
+
+        assertTrue(cardInserted);
+        assertTrue(pinAccepted);
+        assertTrue(atm.isLoggedIn());
+        verify(bank, times(1)).deposit(cardId, 500); //verifying that bank only deposits 500 once
+    }
+
 }
