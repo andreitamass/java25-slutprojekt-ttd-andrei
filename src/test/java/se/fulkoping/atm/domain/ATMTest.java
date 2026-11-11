@@ -217,6 +217,7 @@ class ATMTest {
         verify(bank, times(1)).deposit(cardId, 500); //verifying that bank only deposits 500 once
     }
 
+    //User cannot deposit money if they are not logged in
     @Test
     @DisplayName("Throws an exception when depositing while not logged in")
     void deposit_throwsWhenUserIsNotLoggedIn() {
@@ -260,6 +261,16 @@ class ATMTest {
         assertTrue(atm.isLoggedIn());
         assertTrue(result);
         verify(bank, times(1)).withdraw(cardId, 1000); //To be withdrawn once
+    }
+
+    //User cannot withdraw monet if they are not logged in
+    @Test
+    @DisplayName("Throws an exception when withdrawing while not logged in")
+    void withdraw_throwsWhenUserIsNotLoggedIn() {
+        assertThrows(IllegalStateException.class, () -> atm.withdraw(500)); //No card inserted and no user logged in, should throw exception
+
+        verify(bank, never()).getBalance(anyString()); //Bank never checks balance
+        verify(bank, never()).withdraw(anyString(), anyInt()); //Bank does not withdraw
     }
 
     //Withdraw with unsufficient balance
