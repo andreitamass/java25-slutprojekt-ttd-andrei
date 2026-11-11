@@ -10,65 +10,17 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 
 ## 2. Testlistan
 
-## Testfall: 
-void insertCard_returnsFalseWhenCardIsLocked()
-insertCard_returnsTrueWhenCardIsNotLocked
-## Källa:
-AI
-## Motivering: 
-Testar kravet att ett låst kort ska nekas, kontrollerar returvärdet false samt ID på kortet
-Testar ett olåst kort som ska accepteras, kontrollerar returvärdet true samt ID på kortet
-
-## Testfall: 
-enterPin_logsInAndResetsFailedAttemptsWhenPinIsCorrect
-## Källa
-AI
-## Motivering
-Testet kontrollerar kort ID och PIN ID, samt att räknaren nollställs vid rätt inmatning
-
-## Testfall:
-enterPin_recordsFirstFailedPinAttempt
-## Källa
-Jag
-## Motivering
-Testet returnerade bara false vid felaktig PIN, vilket stoppade testet, implementerat kod för att öka räknaren
-för antal felaktig försök hos banken
-
-## Testfall:
-enterPin_recordsSecondFailedPinAttempt
-## Källa
-Jag
-## Motivering
-Testet passade direkt och bröt mot RED -> GREEN cycle på grund av implementerad metod i ATM.java som hanterar båda
-test cases
-
-## Testfall:
-enterPin_locksCardOnThirdFailedPinAttempt
-## Källa
-AI
-## Motivering
-Testet kontrollerar nu att kortet låser sig efter att användaren gjort 2 tidigare försök
-
-## Testfall:
-checkBalance_returnsBalanceForLoggedInUser
-## Källa
-AI
-## Motivering
-Testet kontrollerar att en användare kan kontrollera sitt saldo när användaren är inloggad
-
-## Testfall:
-checkBalance_throwsWhenUserIsNotLoggedIn
-## Källa
-AI
-## Motivering
-Testet kontrollerar så att en användare inte kan kontrollera saldot om dem inte är inloggade
-
-## Testfall:
-deposit_sendsAmountToBankForLoggedInUser
-## Källa
-AI
-## Motivering
-Testet kontrollerar att en användare är inloggad för att kunna sätta in pengar, samt att det inte kan vara under 0
+| Testfall | Källa | Motivering |
+|---|---|---|
+| `insertCard_returnsFalseWhenCardIsLocked()` | AI | Testar kravet att ett låst kort ska nekas, kontrollerar returvärdet `false` samt ID på kortet. |
+| `insertCard_returnsTrueWhenCardIsNotLocked` | AI | Testar ett olåst kort som ska accepteras, kontrollerar returvärdet `true` samt ID på kortet. |
+| `enterPin_logsInAndResetsFailedAttemptsWhenPinIsCorrect` | AI | Testet kontrollerar kort-ID och PIN-ID, samt att räknaren nollställs vid rätt inmatning. |
+| `enterPin_recordsFirstFailedPinAttempt` | Jag | Testet returnerade bara `false` vid felaktig PIN, vilket stoppade testet. Jag implementerade kod för att öka räknaren för antal felaktiga försök hos banken. |
+| `enterPin_recordsSecondFailedPinAttempt` | Jag | Testet passade direkt och bröt mot RED → GREEN-cykeln på grund av en implementerad metod i `ATM.java` som hanterar båda testfallen. |
+| `enterPin_locksCardOnThirdFailedPinAttempt` | AI | Testet kontrollerar att kortet låser sig efter att användaren gjort två tidigare försök. |
+| `checkBalance_returnsBalanceForLoggedInUser` | AI | Testet kontrollerar att en användare kan kontrollera sitt saldo när användaren är inloggad. |
+| `checkBalance_throwsWhenUserIsNotLoggedIn` | AI | Testet kontrollerar att en användare inte kan kontrollera saldot om hen inte är inloggad. |
+| `deposit_sendsAmountToBankForLoggedInUser` | AI | Testet kontrollerar att en användare är inloggad för att kunna sätta in pengar, samt att beloppet inte kan vara under 0. |
 
 ## 3. Granskade AI-tester
 
