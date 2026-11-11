@@ -31,9 +31,7 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 | `enterPin_getsRemainingAttemptsAfterFirstFailedAttempt` | AI    | Testar PIN flödet                                                                                                                                            |
 | `deposit_throwsWhenUserIsNotLoggedIn` | AI    | Testar så att användaren inte kan göra en insättning om användaren inte är inloggad                                                                          |
 | `withdraw_throwsWhenUserIsNotLoggedIn` | AI    | Testar så att användaren inte kan göra ett uttag om användaren inte är inloggad                                                                              |
-
-
-
+| `getBankName_returnsNameFromBankIdentity` | AI    | Testet kontrollerar att ATM hämtar och returnerar rätt banknamn från BankIdentity.                                                                             |
 
 ## 3. Granskade AI-tester
 
