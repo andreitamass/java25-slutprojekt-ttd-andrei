@@ -46,6 +46,9 @@ public class ATM {
             //Adds to failed attempt counter by one
             bank.incrementFailedAttempts(cardId);
 
+            // Gets the number of remaining attempts
+            getRemainingAttempts();
+
         }
         //removed logged in = false, not needed due to loggedin = true in enterPin method, if PIN wrong then loggedin never runs
 

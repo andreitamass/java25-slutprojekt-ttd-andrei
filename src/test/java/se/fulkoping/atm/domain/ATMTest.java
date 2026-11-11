@@ -90,7 +90,7 @@ class ATMTest {
         assertFalse(atm.isLoggedIn()); //User should not be logged in
         verify(bank).isCardLocked(cardId);
         verify(bank).verifyPin(cardId, pin);
-        verify(bank).getFailedAttempts(cardId);
+        verify(bank, times(2)).getFailedAttempts(cardId); //ATM now calculates how many tries remains
         verify(bank).incrementFailedAttempts(cardId);
     }
 
@@ -137,7 +137,7 @@ class ATMTest {
         assertFalse(atm.isLoggedIn()); //User should not be logged in
         verify(bank).isCardLocked(cardId);
         verify(bank).verifyPin(cardId, pin);
-        verify(bank).getFailedAttempts(cardId);
+        verify(bank, times(2)).getFailedAttempts(cardId); //ATM now calculates how many tries remains
         verify(bank).incrementFailedAttempts(cardId);
         verify(bank, never()).lockCard(cardId);
     }
