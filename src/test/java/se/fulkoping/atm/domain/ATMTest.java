@@ -250,4 +250,26 @@ class ATMTest {
         verify(bank, never()).withdraw(cardId, 6000);
     }
 
+    //Invalid Withdraw
+    @Test
+    @DisplayName("Rejects zero and negative withdrawal amounts")
+    void withdraw_throwsForZeroAndNegativeAmounts() {
+        String cardId = "card-900";
+        String pin = "1234";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(true); //PIN is correct
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserting card
+        boolean pinAccepted = atm.enterPin(pin); //PIN accepted
+
+        assertTrue(cardInserted);
+        assertTrue(pinAccepted);
+        assertTrue(atm.isLoggedIn());
+        assertThrows(IllegalArgumentException.class, () -> atm.withdraw(0)); //Checks that 0 is invalid
+        assertThrows(IllegalArgumentException.class, () -> atm.withdraw(-100)); //Checks that negative numbers are invalid
+
+        verify(bank, never()).withdraw(cardId, 0); //Verify that no invalid numbers get sent to bank
+        verify(bank, never()).withdraw(cardId, -100);
+    }
+
 }
