@@ -312,13 +312,28 @@ class ATMTest {
     void getRemainingAttempts_returnsTwoAfterOneFailedAttempt() {
         String cardId = "card-1200";
         when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
-        when(bank.getFailedAttempts(cardId)).thenReturn(1); //0 previous wrong attempts
+        when(bank.getFailedAttempts(cardId)).thenReturn(1); //1 previous wrong attempts
 
         boolean cardInserted = atm.insertCard(cardId); //Inserting card
         int remainingAttempts = atm.getRemainingAttempts(); //Asking ATM how many attempts remains
 
         assertTrue(cardInserted);
         assertEquals(2, remainingAttempts); //Expected to be 2 tries left
+        verify(bank).getFailedAttempts(cardId); //Verifying that ATM asked bank
+    }
+
+    @Test
+    @DisplayName("Returns one remaining attempts after two failed attempts")
+    void getRemainingAttempts_returnsOneAfterTwoFailedAttempt() {
+        String cardId = "card-1300";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
+        when(bank.getFailedAttempts(cardId)).thenReturn(2); //2 previous wrong attempts
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserting card
+        int remainingAttempts = atm.getRemainingAttempts(); //Asking ATM how many attempts remains
+
+        assertTrue(cardInserted);
+        assertEquals(1, remainingAttempts); //Expected to be 1 tries left
         verify(bank).getFailedAttempts(cardId); //Verifying that ATM asked bank
     }
 
