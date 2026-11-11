@@ -207,5 +207,26 @@ class ATMTest {
         verify(bank, never()).deposit(cardId, 0); //Stops bank before depositing
         verify(bank, never()).deposit(cardId, -100);
     }
+    //Test 5
+    //Withdraw with sufficient in balance
+    @Test
+    @DisplayName("Withdraws the amount from the bank for the loggedin user")
+    void withdraw_sendsAmountToBankForLoggedInUser() {
+        String cardId = "card-700";
+        String pin = "1234";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(true); //PIN is correct
+        when(bank.getBalance(cardId)).thenReturn(5000); //Balance is 5000
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserted card
+        boolean pinAccepted = atm.enterPin(pin); //Entering PIN
+        boolean result = atm.withdraw(1000); //Withdrawing 1000
+
+        assertTrue(cardInserted); //Expected true
+        assertTrue(pinAccepted);
+        assertTrue(atm.isLoggedIn());
+        assertTrue(result);
+        verify(bank, times(1)).withdraw(cardId, 1000); //To be withdrawn once
+    }
 
 }
