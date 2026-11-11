@@ -4,12 +4,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import se.fulkoping.atm.port.Bank;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.inOrder;
 
 @ExtendWith(MockitoExtension.class)
 class ATMTest {
@@ -90,6 +92,30 @@ class ATMTest {
         verify(bank).verifyPin(cardId, pin);
         verify(bank).getFailedAttempts(cardId);
         verify(bank).incrementFailedAttempts(cardId);
+    }
+
+    //Test so user can see remaining attempts
+    @Test
+    @DisplayName("Gets remaining attempts after recording a failed PIN attempt")
+    void enterPin_getsRemainingAttemptsAfterFirstFailedAttempt() {
+        String cardId = "card-1300";
+        String pin = "wrong-pin";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(false); //PIN is incorrect
+        when(bank.getFailedAttempts(cardId)).thenReturn(0); //0 previous tries
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserted cad
+        boolean result = atm.enterPin(pin); //User has input wrong PIN
+
+        assertTrue(cardInserted);
+        assertFalse(result);
+        assertFalse(atm.isLoggedIn());
+
+        InOrder inOrder = inOrder(bank); //Checks order how ATM contacts bank, checks ATM gets remaining attempts, then registers it and gets it again
+        inOrder.verify(bank).verifyPin(cardId, pin); //Bank checks PIN
+        inOrder.verify(bank).getFailedAttempts(cardId); //Bank gets previous attempts
+        inOrder.verify(bank).incrementFailedAttempts(cardId); //Bank registers previous wrong attempt
+        inOrder.verify(bank).getFailedAttempts(cardId); //Bank gets previous attempts again to calculate how many remain
     }
 
     //User inserts wrong PIN the second time, now with a previous failed attempt on counter
@@ -292,6 +318,7 @@ class ATMTest {
         assertFalse(atm.isLoggedIn()); //controls that user is no longer logged in
     }
 
+    //Test for getRemainingAttempts method
     @Test
     @DisplayName("Returns three remaining attempts when there are no failed attempts")
     void getRemainingAttempts_returnsThreeWhenThereAreNoFailedAttempts() {
