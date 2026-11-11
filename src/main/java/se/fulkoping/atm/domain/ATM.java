@@ -53,7 +53,8 @@ public class ATM {
     }
 
     public int getRemainingAttempts() {
-        throw new UnsupportedOperationException("Inte implementerad");
+        int failedAttempts = bank.getFailedAttempts(cardId); //failedAttempts variable with amount of failed attempts
+        return 3 - failedAttempts; //Removing 1 from each wrong try
     }
 
     public boolean isLoggedIn() {
