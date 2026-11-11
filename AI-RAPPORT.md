@@ -23,6 +23,7 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 | `deposit_sendsAmountToBankForLoggedInUser` | AI    | Testet kontrollerar att en användare är inloggad för att kunna sätta in pengar, samt att beloppet inte kan vara under 0.                                     |
 | `withdraw_sendsAmountToBankForLoggedInUser` | AI    | Testet kontrollerar att en användare kan göra ett uttag om där är tillräckligt med pengar.                                                                   |
 | `withdraw_returnsFalseWhenBalanceIsInsufficient` | Jag   | Testet kontrollerar att en användare inte kan göra ett uttag om där inte är tillräckligt med pengar.                                                         |
+| `withdraw_throwsForZeroAndNegativeAmounts` | AI    | Testet kontrollerar att en användare inte kan göra ett uttag på 0 SEK eller mindre (negativa tal).                                                           |
 
 
 
