@@ -1,6 +1,7 @@
 package se.fulkoping.atm.domain;
 
 import se.fulkoping.atm.port.Bank;
+import se.fulkoping.atm.port.BankIdentity;
 
 /**
  * Uttagsautomaten. Implementera metoderna testdrivet – skriv ett test som failar först.
@@ -115,6 +116,6 @@ public class ATM {
     }
 
     public String getBankName() {
-        throw new UnsupportedOperationException("Inte implementerad");
+        return BankIdentity.getBankName(); //returns bank name
     }
 }
