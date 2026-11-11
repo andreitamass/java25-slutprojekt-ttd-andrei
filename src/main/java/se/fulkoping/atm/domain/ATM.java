@@ -86,7 +86,23 @@ public class ATM {
     }
 
     public boolean withdraw(int amount) {
-        throw new UnsupportedOperationException("Inte implementerad");
+        //Checks that user is logged in
+        if (!loggedIn) {
+            throw new IllegalStateException("User is not logged in");
+        }
+
+        //A withdrawal amount must be greater than zero
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+
+        //Check whether the balance is sufficient before contacting the bank to withdraw
+        if (bank.getBalance(cardId) < amount) {
+            return false;
+        }
+        //Withdraw
+        bank.withdraw(cardId, amount);
+        return true;
     }
 
     public void ejectCard() {
