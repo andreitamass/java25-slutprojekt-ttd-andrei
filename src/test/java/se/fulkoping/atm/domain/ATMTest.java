@@ -292,4 +292,19 @@ class ATMTest {
         assertFalse(atm.isLoggedIn()); //controls that user is no longer logged in
     }
 
+    @Test
+    @DisplayName("Returns three remaining attempts when there are no failed attempts")
+    void getRemainingAttempts_returnsThreeWhenThereAreNoFailedAttempts() {
+        String cardId = "card-1100";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
+        when(bank.getFailedAttempts(cardId)).thenReturn(0); //0 previous wrong attempts
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserting card
+        int remainingAttempts = atm.getRemainingAttempts(); //Asking ATM how many attempts remains
+
+        assertTrue(cardInserted);
+        assertEquals(3, remainingAttempts); //Expected to be 3 tries
+        verify(bank).getFailedAttempts(cardId); //Verifying that ATM asked bank
+    }
+
 }

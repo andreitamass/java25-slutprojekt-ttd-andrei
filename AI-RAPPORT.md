@@ -31,3 +31,4 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 ## 3. Granskade AI-tester
 
 ## 4. Reflektion
+Följde inte struktur, exempel getRemainingPIn
