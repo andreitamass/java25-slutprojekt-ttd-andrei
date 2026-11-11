@@ -6,8 +6,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
 import org.mockito.Mock;
+import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 import se.fulkoping.atm.port.Bank;
+import se.fulkoping.atm.port.BankIdentity;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -382,6 +384,19 @@ class ATMTest {
         assertTrue(cardInserted);
         assertEquals(1, remainingAttempts); //Expected to be 1 tries left
         verify(bank).getFailedAttempts(cardId); //Verifying that ATM asked bank
+    }
+
+    //Test 8
+    @Test
+    @DisplayName("Returns the bank name from BankIdentity")
+    void getBankName_returnsNameFromBankIdentity() {
+        try (MockedStatic<BankIdentity> bankIdentity = mockStatic(BankIdentity.class)) { //Mocking BankIdentity because it is a static method, try ends static method when test is done
+            bankIdentity.when(BankIdentity::getBankName).thenReturn("Fulköpingsbanken"); //Mock to do: return "Fulköpingsbanken" when BankIdentity.getBankName runs
+
+            String bankName = atm.getBankName(); //Runs getBankName and saves in variable bankName
+
+            assertEquals("Fulköpingsbanken", bankName); //Expected result: "Fulköpingsbanken"
+        }
     }
 
 }
