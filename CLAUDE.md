@@ -1,5 +1,5 @@
 ## Regler för Codex OpenAI
- -- Ändra till CLAUDE.md
+
 ## 1. Utvecklingsmetodik – TDD
 
 Följ alltid TDD:
