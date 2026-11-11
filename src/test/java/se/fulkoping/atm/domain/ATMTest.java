@@ -218,6 +218,13 @@ class ATMTest {
     }
 
     @Test
+    @DisplayName("Throws an exception when depositing while not logged in")
+    void deposit_throwsWhenUserIsNotLoggedIn() {
+        assertThrows(IllegalStateException.class, () -> atm.deposit(500)); //No card inserted and no user logged in, should throw exception
+        verify(bank, never()).deposit(anyString(), anyInt()); //Verifying that bank does not get contacted
+    }
+
+    @Test
     @DisplayName("Rejects zero and negative deposit amounts")
     void deposit_throwsForZeroAndNegativeAmounts() {
         String cardId = "card-600";
