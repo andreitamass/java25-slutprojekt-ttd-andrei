@@ -229,5 +229,25 @@ class ATMTest {
         verify(bank, times(1)).withdraw(cardId, 1000); //To be withdrawn once
     }
 
+    //Withdraw with unsufficient balance
+    @Test
+    @DisplayName("Returns false when the balance is insufficient")
+    void withdraw_returnsFalseWhenBalanceIsInsufficient() {
+        String cardId = "card-800";
+        String pin = "1234";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(true); //PIN is correct
+        when(bank.getBalance(cardId)).thenReturn(5000); //Balance is 5000
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserted card
+        boolean pinAccepted = atm.enterPin(pin); //Entering PIN
+        boolean result = atm.withdraw(6000); //Withdrawing 6000
+
+        assertTrue(cardInserted);
+        assertTrue(pinAccepted);
+        assertFalse(result); //Should be false because user has insufficient balance
+        verify(bank).getBalance(cardId);
+        verify(bank, never()).withdraw(cardId, 6000);
+    }
 
 }
