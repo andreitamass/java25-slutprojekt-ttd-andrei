@@ -94,7 +94,7 @@ class ATMTest {
         verify(bank).incrementFailedAttempts(cardId);
     }
 
-    //Test so calculation for remiaing attempts works
+    //Tests that enterPin retrieves the remaining attempts after a failed PIN attempt
     @Test
     @DisplayName("Gets remaining attempts after recording a failed PIN attempt")
     void enterPin_getsRemainingAttemptsAfterFirstFailedAttempt() {
@@ -318,8 +318,7 @@ class ATMTest {
         assertFalse(atm.isLoggedIn()); //controls that user is no longer logged in
     }
 
-    //Test for getRemainingAttempts method, get remaining attempts for each try
-    //Test for enterPin to get remaining attempts after 0 failed attempts
+    //Tests getRemainingAttempts when there are zero failed PIN attempts
     @Test
     @DisplayName("Returns three remaining attempts when there are no failed attempts")
     void getRemainingAttempts_returnsThreeWhenThereAreNoFailedAttempts() {
@@ -335,7 +334,7 @@ class ATMTest {
         verify(bank).getFailedAttempts(cardId); //Verifying that ATM asked bank
     }
 
-    //Test for enterPin to get remaining attempts after 1 failed attempts
+    //Tests getRemainingAttempts when there has been 1 failed PIN attempt
     @Test
     @DisplayName("Returns two remaining attempts after one failed attempt")
     void getRemainingAttempts_returnsTwoAfterOneFailedAttempt() {
@@ -351,7 +350,7 @@ class ATMTest {
         verify(bank).getFailedAttempts(cardId); //Verifying that ATM asked bank
     }
 
-    //Test for enterPin to get remaining attempts after 2 failed attempts
+    // Tests getRemainingAttempts when there has been 2 failed PIN attempts
     @Test
     @DisplayName("Returns one remaining attempts after two failed attempts")
     void getRemainingAttempts_returnsOneAfterTwoFailedAttempt() {

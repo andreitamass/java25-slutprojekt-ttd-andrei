@@ -28,6 +28,8 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 | `getRemainingAttempts_returnsThreeWhenThereAreNoFailedAttempts` | AI    | Testet kontrollerar att räknaren tas bort med 1 för varje felaktigt försök användaren gör när dem försöker logga in.                                         |
 | `getRemainingAttempts_returnsTwoAfterOneFailedAttempt` | Jag   | Testet kontrollerar att räknaren har med att användaren har 1 felaktigt förösk och 2 försök kvar                                                             |
 | `getRemainingAttempts_returnsOneAfterTwoFailedAttempt` | Jag   | Testet kontrollerar att räknaren har med att användaren har 2 felaktigt förösk och 1 försök kvar                                                             |
+| `enterPin_getsRemainingAttemptsAfterFirstFailedAttempt` | AI    | Testar PIN flödet                                                                                                                                            |
+
 
 
 
@@ -36,3 +38,4 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 
 ## 4. Reflektion
 Följde inte struktur, exempel getRemainingPIn och enterPin_getsRemainingAttemptsAfterFirstFailedAttempt
+Rörigt
