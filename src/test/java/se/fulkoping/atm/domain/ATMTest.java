@@ -208,7 +208,7 @@ class ATMTest {
         verify(bank, never()).deposit(cardId, -100);
     }
     //Test 5
-    //Withdraw with sufficient in balance
+    //Withdraw with sufficient balance
     @Test
     @DisplayName("Withdraws the amount from the bank for the loggedin user")
     void withdraw_sendsAmountToBankForLoggedInUser() {
@@ -228,5 +228,6 @@ class ATMTest {
         assertTrue(result);
         verify(bank, times(1)).withdraw(cardId, 1000); //To be withdrawn once
     }
+
 
 }
