@@ -271,5 +271,25 @@ class ATMTest {
         verify(bank, never()).withdraw(cardId, 0); //Verify that no invalid numbers get sent to bank
         verify(bank, never()).withdraw(cardId, -100);
     }
+    //Test 5
+    @Test
+    @DisplayName("Logs out the user when the card is ejected")
+    void ejectCard_logsOutUser() {
+        String cardId = "card-1000";
+        String pin = "1234";
+        when(bank.isCardLocked(cardId)).thenReturn(false); //Card is not locked
+        when(bank.verifyPin(cardId, pin)).thenReturn(true); //PIN is correct
+
+        boolean cardInserted = atm.insertCard(cardId); //Inserting card
+        boolean pinAccepted = atm.enterPin(pin); //PIN accepted
+
+        assertTrue(cardInserted);
+        assertTrue(pinAccepted);
+        assertTrue(atm.isLoggedIn()); //User needs to be logged in before we can eject the card
+
+        atm.ejectCard(); //ejecting the card
+
+        assertFalse(atm.isLoggedIn()); //controls that user is no longer logged in
+    }
 
 }
