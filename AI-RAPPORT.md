@@ -29,6 +29,7 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 | `getRemainingAttempts_returnsTwoAfterOneFailedAttempt` | Jag   | Testet kontrollerar att räknaren har med att användaren har 1 felaktigt förösk och 2 försök kvar                                                             |
 | `getRemainingAttempts_returnsOneAfterTwoFailedAttempt` | Jag   | Testet kontrollerar att räknaren har med att användaren har 2 felaktigt förösk och 1 försök kvar                                                             |
 | `enterPin_getsRemainingAttemptsAfterFirstFailedAttempt` | AI    | Testar PIN flödet                                                                                                                                            |
+| `deposit_throwsWhenUserIsNotLoggedIn` | AI    | Testar så att användaren inte kan göra en insättning om användaren inte är inloggad                                                                          |
 
 
 
