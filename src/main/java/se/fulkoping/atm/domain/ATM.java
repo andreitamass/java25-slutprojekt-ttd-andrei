@@ -106,7 +106,8 @@ public class ATM {
     }
 
     public void ejectCard() {
-        throw new UnsupportedOperationException("Inte implementerad");
+        loggedIn = false; //Logs out user
+        cardId = null; //Card no longer in ATM, no cardId left
     }
 
     public String getBankName() {
