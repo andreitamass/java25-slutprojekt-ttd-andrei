@@ -26,6 +26,7 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 | `withdraw_throwsForZeroAndNegativeAmounts` | AI    | Testet kontrollerar att en användare inte kan göra ett uttag på 0 SEK eller mindre (negativa tal).                                                           |
 | `ejectCard_logsOutUser` | AI    | Testet kontrollerar att en användare loggas ut när man tar ut kortet, och att kortet inte sparas hos ATM.                                                    |
 | `getRemainingAttempts_returnsThreeWhenThereAreNoFailedAttempts` | AI    | Testet kontrollerar att räknaren tas bort med 1 för varje felaktigt försök användaren gör när dem försöker logga in.                                         |
+| `getRemainingAttempts_returnsTwoAfterOneFailedAttempt` | Jag   | Testet kontrollerar att räknaren har med att användaren har 1 felaktigt förösk och 2 försök kvar                                                             |
 
 
 
