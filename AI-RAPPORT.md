@@ -34,6 +34,9 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 | `getBankName_returnsNameFromBankIdentity`                       | AI    | Testet kontrollerar att ATM hämtar och returnerar rätt banknamn från BankIdentity.                                       |
 
 ## 3. Granskade AI-tester
+
+------------------------------------------------------------------------------------------------------------------------
+
 Test 1.
 
 Test före:
@@ -61,6 +64,22 @@ Det som las till:
 ssertEquals(2, atm.getRemainingAttempts());
 
 Nu kontrolleras att användaren har två förösk kvar efter första mysslyckade försöket.
+
+------------------------------------------------------------------------------------------------------------------------
+
+Test 2.
+
+withdraw_returnsFalseWhenBalanceIsInsufficient
+
+AI skapade ett test där en användare försöker ta ut pengar när dem inte har tillräckligt i saldot
+
+AI la inte till någon metod för att kontrollera om använderna är fortfarande inloggad ifall där inte är tillräckligt med pengar.
+
+Det som las till: assertTrue(atm.isLoggedIn());
+
+------------------------------------------------------------------------------------------------------------------------
+
+
 
 ## 4. Reflektion
 Följde inte struktur, exempel getRemainingPIn och enterPin_getsRemainingAttemptsAfterFirstFailedAttempt
