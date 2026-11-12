@@ -105,5 +105,10 @@ I efterhand förstår jag att det blev så för att i ett ritkigt projekt så sk
 är om man förklarade fö AI agenten i förhand hur hela flödet ska vara och kanske använde sig av scenario, istället för förklara
 vilket test som ska skapas
 
+För tester med Mock
+
+Mocken är motiverad då vi tester ATM utan en riktigt bank, vi tester även ATM beteende genom att bara testa ATM, för att se
+hur det fungerar. Rätt saker verifieras även då vi använder specifika händelser för att se vad som sker i ATM, så som uttag eller insättning.
+Vi kollar också specifika kort, då vi skapar kort med ID för att kontrollera just dem istället för any()
 
 ## 5. PIT-jämförelse
