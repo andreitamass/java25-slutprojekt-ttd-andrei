@@ -94,6 +94,7 @@ class ATMTest {
         verify(bank).verifyPin(cardId, pin);
         verify(bank, times(2)).getFailedAttempts(cardId); //ATM now calculates how many tries remains
         verify(bank).incrementFailedAttempts(cardId);
+        verify(bank, never()).lockCard(cardId);
     }
 
     //Tests that enterPin retrieves the remaining attempts after a failed PIN attempt
