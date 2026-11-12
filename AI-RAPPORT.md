@@ -34,6 +34,33 @@ Framöver använder jag reglerna i CODEX.md för att styra AI agentens arbete.
 | `getBankName_returnsNameFromBankIdentity`                       | AI    | Testet kontrollerar att ATM hämtar och returnerar rätt banknamn från BankIdentity.                                       |
 
 ## 3. Granskade AI-tester
+Test 1.
+
+Test före:
+
+@Test
+@DisplayName("Gets remaining attempts after first failed PIN")
+void enterPin_getsRemainingAttemptsAfterFirstFailedAttempt() {
+when(bank.verifyPin(cardId, wrongPin)).thenReturn(false);
+when(bank.getFailedAttempts(cardId)).thenReturn(0, 1);
+
+    atm.insertCard(cardId);
+    atm.enterPin(wrongPin);
+
+    InOrder inOrder = inOrder(bank);
+    inOrder.verify(bank).verifyPin(cardId, wrongPin);
+    inOrder.verify(bank).getFailedAttempts(cardId);
+    inOrder.verify(bank).incrementFailedAttempts(cardId);
+    inOrder.verify(bank).getFailedAttempts(cardId);
+}
+
+Testet verifierade ordningen på bankanropning, men kontrollerade inte hur många antal försök användaren hade kvar
+
+Det som las till:
+
+ssertEquals(2, atm.getRemainingAttempts());
+
+Nu kontrolleras att användaren har två förösk kvar efter första mysslyckade försöket.
 
 ## 4. Reflektion
 Följde inte struktur, exempel getRemainingPIn och enterPin_getsRemainingAttemptsAfterFirstFailedAttempt
