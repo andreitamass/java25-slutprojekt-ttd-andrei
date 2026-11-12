@@ -28,6 +28,9 @@ class ATMTest {
         atm = new ATM(bank);
     }
 
+    //JaCoCo - purpose of JaCoCo is to measure how much of java code runs by automated test
+    //PIT - PIT tests the quality and effectiveness of your tests
+
     //Test 1 Controlls if card is locked, bank does not accept card
     @Test //Test
     @DisplayName("Returns false when card is locked")//Name for test
