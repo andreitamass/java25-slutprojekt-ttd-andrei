@@ -92,7 +92,18 @@ Det som jag la till: verify(bank, never()).lockCard(cardId);
 ------------------------------------------------------------------------------------------------------------------------
 
 ## 4. Reflektion
-Följde inte struktur, exempel getRemainingPIn och enterPin_getsRemainingAttemptsAfterFirstFailedAttempt
-Rörigt
 
-Tog bort lenient
+Det som var bra med AI stöd i arbetet var att det sparade mycket tid vid skapning av testerna, vilket gjorde att jag kunde 
+lägga fokus på andra viktiga delar. Det var även effektivt att kunna få testerna förklarade till sig när dem skapades direkt,
+då kunde jag gå igenom varje rad och faktiskt veta samt lära mig vad saker och ting göra, det gäller även kod rader som man
+aldrig använt förut, så man lärde sig samtidigt som man tog en ny roll och dokumenterade mer än att faktiskt skapa testerna.
+
+Det som var mindre bra var att när man kom längre in på projektet så kunde AI agenten skapa tester som egentligen skulle skapas
+tidigare, men eftersom det kom sent så blev dem placerade bland gammal kod vilket gjorde det förvirrande för att förstå flödet,
+som exempel: getRemainingPIn och enterPin_getsRemainingAttemptsAfterFirstFailedAttempt.
+I efterhand förstår jag att det blev så för att i ett ritkigt projekt så ska flödet ske på det sättet, vad om hade kunnat göras bättre
+är om man förklarade fö AI agenten i förhand hur hela flödet ska vara och kanske använde sig av scenario, istället för förklara
+vilket test som ska skapas
+
+
+## 5. PIT-jämförelse
