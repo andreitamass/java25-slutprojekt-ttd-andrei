@@ -291,6 +291,7 @@ class ATMTest {
 
         assertTrue(cardInserted);
         assertTrue(pinAccepted);
+        assertTrue(atm.isLoggedIn());
         assertFalse(result); //Should be false because user has insufficient balance
         verify(bank).getBalance(cardId);
         verify(bank, never()).withdraw(cardId, 6000);
