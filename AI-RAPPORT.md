@@ -79,7 +79,17 @@ Det som las till: assertTrue(atm.isLoggedIn());
 
 ------------------------------------------------------------------------------------------------------------------------
 
+Test 3.
 
+enterPin_recordsFirstFailedPinAttempt
+
+AI skapde ett test som simulerar vad som händer när en användare skriver fel PIN första gången
+
+AI missade att lägga till en verifiering som kontrollerar att kortet inte låser sig, vilket finns på metoden för andra försöket
+
+Det som jag la till: verify(bank, never()).lockCard(cardId);
+
+------------------------------------------------------------------------------------------------------------------------
 
 ## 4. Reflektion
 Följde inte struktur, exempel getRemainingPIn och enterPin_getsRemainingAttemptsAfterFirstFailedAttempt
